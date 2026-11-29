@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Finder</title>
+  <link rel="stylesheet" href="/frontend/styles.css">
+  <script src="/frontend/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><div class="container">Product Finder</div></header>
+  <main class="container">
+    <section class="search" aria-labelledby="search-heading">
+      <h1 id="search-heading">Find a product</h1>
+      <form id="search-form">
+        <label for="message">What are you looking for?</label>
+        <div class="search-row">
+          <input id="message" required placeholder="Show me clothing under $50" autocomplete="off">
+          <button id="submit" type="submit">Search</button>
+        </div>
+      </form>
+      <p id="status" class="status" role="status" hidden></p>
+      <p id="slow" class="slow" role="status" hidden>The server is taking longer than usual to respond.</p>
+      <p id="error" class="error" role="alert" hidden></p>
+      <details id="inspector" hidden>
+        <summary>Tool call log</summary>
+        <dl id="tool-log"></dl>
+      </details>
+      <p id="answer" aria-live="polite" hidden></p>
+    </section>
+
+    <section aria-labelledby="products-heading">
+      <h2 id="products-heading">Products</h2>
+      <div id="chips" class="chips" aria-label="Active filters" hidden></div>
+      <p id="empty">Search to see matching products.</p>
+      <div id="grid" class="grid" aria-busy="false"></div>
+    </section>
+  </main>
+</body>
+</html>
