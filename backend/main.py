@@ -1,10 +1,16 @@
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 from pydantic import BaseModel
+
 from google.genai.types import Content, Part
+
 from agent import runner
 
 app = FastAPI()
 
+frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
+app.mount("/frontend", StaticFiles(directory=frontend_dir, html=True), name="frontend")
 
 class ChatRequest(BaseModel):
     user_id: str
