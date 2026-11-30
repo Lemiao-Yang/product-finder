@@ -1,0 +1,10 @@
+[
+  {"prompt": "Show me all clothing items.", "ids": [0, 5, 7, 8], "keywords": [["UBC Hoodie"], ["Running Shoes"], ["T-Shirt", "TShirt"], ["Denim Jacket"]], "expected_filters": {"category": "clothing"}},
+  {"prompt": "What clothing items are under $50?", "ids": [0, 7], "keywords": [["UBC Hoodie"], ["T-Shirt", "TShirt"]], "expected_filters": {"category": "clothing", "max_price": 50}},
+  {"prompt": "Show clothing between $44.50 and $45.00 inclusive.", "ids": [0], "keywords": [["UBC Hoodie"]], "expected_filters": {"category": "clothing", "min_price": 44.5, "max_price": 45}},
+  {"prompt": "Any electronics for at most $60?", "ids": [4], "keywords": [["USB-C Hub"]], "expected_filters": {"category": "electronics", "max_price": 60}},
+  {"prompt": "Find clothing under $1.", "ids": [], "keywords": [["no matches", "no matching", "no clothing", "no products", "no items", "couldn't find", "could not find", "didn't find", "did not find", "none", "not available", "don't have", "doesn't have", "do not have"]], "expected_filters": {"category": "clothing", "max_price": 1}},
+  {"prompt": "Do you have the UBC Hoodie for at most $40?", "ids": [], "keywords": [["no matches", "no matching", "no clothing", "no products", "no items", "couldn't find", "could not find", "didn't find", "did not find", "none", "not available", "don't have", "doesn't have", "do not have"]], "expected_filters": {"name": "UBC Hoodie", "max_price": 40}},
+  {"prompt": "Show groceries costing at most $4.99.", "ids": [9, 10], "keywords": [["Organic Apples"], ["Whole Wheat Bread"]], "expected_filters": {"category": "groceries", "max_price": 4.99}},
+  {"setup": "Show clothing under $50.", "constraints": {"category": "clothing"}, "prompt": "Which ones cost at least $75?", "ids": [5, 8], "keywords": [["Running Shoes"], ["Denim Jacket"]], "expected_filters": {"category": "clothing", "min_price": 75}}
+]
