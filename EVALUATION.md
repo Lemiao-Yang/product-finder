@@ -14,7 +14,10 @@
 ## Metrics
 
 - **Exact Match** compares sorted product IDs with the expected IDs. It checks whether the agent and filter selected the correct products.
-- **G-Eval** uses Gemini 3.5 Flash-Lite to compare the answer with the rows returned by the API. The judge checks for missing products, incorrect prices, invented details, and a clear explanation for empty results. The passing threshold is 0.90.
+- **G-Eval · Catalog accuracy** requires every returned product to be paired with its exact price. Empty results require a clear, scoped no-results statement. Missing products, wrong prices, and unsupported inventory claims fail.
+- **G-Eval · Request fulfillment** checks whether the returned rows and the answer respect the product name, category, price bounds, and updated follow-up filters. For the $40 UBC Hoodie case, a no-results answer still fails this check if the API returned other items under $40.
+
+Both G-Eval checks use Gemini 3.5 Flash-Lite in strict mode. Each case scores 1 for a pass or 0 for a fail on each check. Record the pass rates separately for each prompt iteration. Rerun the baseline with the same strict settings before comparing old and new prompts.
 
 ## prompt iterations
 
@@ -40,4 +43,4 @@ python -m pip install deepeval
 python evaluation/eval_suite.py
 ```
 
-To evaluate the deployed API, run `python evaluation/eval_suite.py https://YOUR-SERVICE.run.app`. The suite pauses for 20 seconds between cases to reduce quota errors. If the service or judge hits a limit, use the unscored count in the output and rerun after the quota window clears.
+To evaluate the deployed API, run `python evaluation/eval_suite.py https://YOUR-SERVICE.run.app`. The suite pauses for 35 seconds between cases to reduce quota errors. If the service or judge hits a limit, use the unscored count in the output and rerun after the quota window clears.

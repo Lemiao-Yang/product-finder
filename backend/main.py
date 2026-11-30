@@ -56,7 +56,6 @@ async def get_session(request, create=False):
 
 
 async def save_filters(session, filters):
-    # Replace the whole filter object so removed chips stay removed.
     await runner.session_service.append_event(
         session,
         Event(
