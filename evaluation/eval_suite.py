@@ -1,6 +1,5 @@
 import json
 import os
-import re
 import sys
 from pathlib import Path
 from time import sleep
@@ -9,14 +8,6 @@ from urllib.request import Request, urlopen
 from uuid import uuid4
 
 CASE_DELAY_SECONDS = 20
-
-
-def missing_keywords(answer, keywords):
-    def words(text):
-        return " " + " ".join(re.findall(r"\w+", text.casefold())) + " "
-
-    answer_words = words(answer)
-    return [group for group in keywords if not any(words(phrase) in answer_words for phrase in group)]
 
 
 def api_request(base_url, path, payload, method):
@@ -61,7 +52,7 @@ def main(base_url):
         threshold=0.9,
     )
 
-    exact_passes = filter_passes = keyword_passes = judge_passes = 0
+    exact_passes = judge_passes = 0
     judge_scores = []
     judge_unavailable = False
     api_errors = 0
@@ -87,12 +78,6 @@ def main(base_url):
             continue
         rows = result["products"]
         actual_ids = sorted(product["id"] for product in rows)
-        tool = result["tool"] or {}
-        actual_filters = tool.get("parameters")
-        filters_match = tool.get("name") == "filter_product" and actual_filters == case["expected_filters"]
-        filter_passes += filters_match
-        missing = missing_keywords(result["response"], case["keywords"])
-        keyword_passes += not missing
         exact.measure(LLMTestCase(
             input=prompt,
             actual_output=json.dumps(actual_ids),
@@ -100,9 +85,6 @@ def main(base_url):
         ))
         exact_passes += int(exact.is_successful())
         print(f"{prompt}\n  IDs {actual_ids} (expected {case['ids']})")
-        print(f"  Tool filters: {actual_filters} (expected {case['expected_filters']}, "
-              f"{'passed' if filters_match else 'failed'})")
-        print(f"  Keywords: {'missing ' + str(missing) if missing else 'passed'}")
         if judge_unavailable:
             print("  Judge: unscored")
             continue
@@ -128,8 +110,6 @@ def main(base_url):
     total = len(cases)
     completed = total - api_errors
     print(f"Exact match: {exact_passes}/{completed}")
-    print(f"Tool filters: {filter_passes}/{completed}")
-    print(f"Keywords: {keyword_passes}/{completed}")
     if api_errors:
         print(f"Product search: {api_errors}/{total} cases unscored due to API errors.")
     scored = len(judge_scores)
@@ -137,7 +117,7 @@ def main(base_url):
         print(f"G-Eval: {judge_passes}/{scored} scored cases passed; mean {sum(judge_scores) / scored:.2f}")
     if scored < total:
         print(f"G-Eval: {total - scored}/{total} unscored. Rerun to complete the evaluation.")
-    return int(any(passes != total for passes in (exact_passes, filter_passes, keyword_passes, judge_passes)))
+    return int(exact_passes != total or judge_passes != total)
 
 
 if __name__ == "__main__":

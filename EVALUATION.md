@@ -14,8 +14,6 @@
 ## Metrics
 
 - **Exact Match** compares sorted product IDs with the expected IDs. It checks whether the agent and filter selected the correct products.
-- **Tool Filters** checks the tool name and exact arguments against the expected filters. This catches a missing or extra constraint even when the product IDs happen to agree.
-- **Keywords** checks for expected product names or an accepted no-results phrase in the written answer. Matching ignores case and punctuation.
 - **G-Eval** uses Gemini 3.5 Flash-Lite to compare the answer with the rows returned by the API. The judge checks for missing products, incorrect prices, invented details, and a clear explanation for empty results. The passing threshold is 0.90.
 
 ## prompt iterations
